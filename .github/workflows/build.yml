@@ -27,12 +27,14 @@ jobs:
           for arch in amd64 arm64; do
             GOARCH=$arch go build -trimpath -ldflags="-s -w" -o dist/dns_proxy-windows-$arch.exe .
           done
+          cp LICENSE dist/LICENSE
+          cp "$(go list -m -f '{{.Dir}}' golang.org/x/sys)/LICENSE" dist/LICENSE.golang.org-x-sys
       - uses: actions/upload-artifact@v7
         with:
           name: dns_proxy
-          path: dist/*.exe
+          path: dist/*
       - name: release
         if: startsWith(github.ref, 'refs/tags/v')
-        run: gh release create "$GITHUB_REF_NAME" dist/*.exe --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

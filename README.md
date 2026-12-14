@@ -47,3 +47,9 @@ sc delete dns_proxy
 ## Releases
 
 Pushing a tag matching `v*` makes GitHub Actions build amd64 and arm64 binaries and attach them to a GitHub Release.
+
+## License
+
+This software is distributed under the BSD 3-Clause License. See [LICENSE](LICENSE).
+
+The released binaries also contain [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys), which is distributed under the BSD 3-Clause License.
