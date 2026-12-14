@@ -16,8 +16,8 @@ jobs:
       GOOS: windows
       CGO_ENABLED: '0'
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - run: test -z "$(gofmt -l .)"
@@ -27,7 +27,7 @@ jobs:
           for arch in amd64 arm64; do
             GOARCH=$arch go build -trimpath -ldflags="-s -w" -o dist/dns_proxy-windows-$arch.exe .
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dns_proxy
           path: dist/*.exe
